@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technology — EventPlus</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+
+    .tech-pillar {
+      background: var(--bg-secondary);
+      border-radius: var(--border-radius);
+      padding: 48px 40px;
+      transition: var(--transition);
+      border: 1px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tech-pillar:hover {
+      border-color: rgba(30,70,104,0.2);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .tech-pillar-number {
+      font-size: 80px;
+      font-weight: 800;
+      color: rgba(30,70,104,0.06);
+      position: absolute;
+      top: 16px;
+      right: 24px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      pointer-events: none;
+    }
+
+    .tech-pillars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 80px;
+    }
+
+    .tech-pillar-icon {
+      width: 64px;
+      height: 64px;
+      background: var(--accent-gradient);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      margin-bottom: 24px;
+    }
+
+    .tech-pillar h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+
+    .tech-pillar p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tech-tag {
+      background: rgba(30,70,104,0.08);
+      color: var(--accent);
+      border: 1px solid rgba(30,70,104,0.15);
+      padding: 4px 12px;
+      border-radius: 980px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .architecture-section {
+      background: #000;
+      border-radius: var(--border-radius);
+      padding: 64px 48px;
+      color: white;
+      margin-bottom: 80px;
+    }
+
+    [data-theme="dark"] .architecture-section {
+      background: #0a0a0a;
+    }
+
+    .arch-layers {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      max-width: 700px;
+      margin: 48px auto 0;
+    }
+
+    .arch-layer {
+      border-radius: 12px;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .arch-layer-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .arch-layer h4 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .arch-layer p {
+      font-size: 13px;
+      opacity: 0.6;
+    }
+
+    .layer-1 { background: rgba(30,70,104,0.15); border: 1px solid rgba(30,70,104,0.25); }
+    .layer-2 { background: rgba(45,106,159,0.1); border: 1px solid rgba(45,106,159,0.2); }
+    .layer-3 { background: rgba(83,52,131,0.2); border: 1px solid rgba(83,52,131,0.3); }
+    .layer-4 { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
+
+    .layer-1 .arch-layer-icon { background: rgba(30,70,104,0.3); color: #4db8ff; }
+    .layer-2 .arch-layer-icon { background: rgba(45,106,159,0.2); color: #00c6ff; }
+    .layer-3 .arch-layer-icon { background: rgba(83,52,131,0.3); color: #a78bfa; }
+    .layer-4 .arch-layer-icon { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); }
+
+    .localization-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .localization-points {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .localization-point {
+      display: flex;
+      gap: 16px;
+    }
+
+    .localization-point-num {
+      width: 32px;
+      height: 32px;
+      background: var(--accent-gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .localization-point h4 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .localization-point p {
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .architecture-section { padding: 40px 24px; }
+      .localization-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<header id="header">
+  <nav class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark">EP</div>
+      <span class="logo-text">Event<span>Plus</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="solutions.html">Solutions</a></li>
+      <li><a href="technology.html" class="active">Technology</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="contact.html" class="btn-demo">Book a Demo</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="solutions.html">Solutions</a></li>
+    <li><a href="technology.html">Technology</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</div>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / Technology</div>
+  <span class="label" style="display:block; margin-bottom: 16px;">Under the Hood</span>
+  <h1 class="display-lg fade-up">Built on the<br>frontier of tech</h1>
+  <p class="body-lg text-secondary max-w-2xl fade-up" style="margin-top: 20px; transition-delay: 0.1s;">AI, IoT, edge computing, and real-time data systems — all engineered in-house and optimized for the real-world demands of events.</p>
+</div>
+
+<section>
+  <div class="section-inner">
+
+    <!-- Four Pillars -->
+    <div class="section-header fade-up">
+      <span class="label">Core Pillars</span>
+      <h2 class="display-md">The technology behind the platform</h2>
+    </div>
+
+    <div class="tech-pillars stagger">
+      <div class="tech-pillar">
+        <div class="tech-pillar-number">01</div>
+        <div class="tech-pillar-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/></svg>
+        </div>
+        <h3>AI & Computer Vision</h3>
+        <p>Our edge AI models run directly on device — no cloud round-trip — delivering real-time detection, tracking, counting, and behavioral analysis with sub-100ms latency.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">YOLO v8</span>
+          <span class="tech-tag">TensorRT</span>
+          <span class="tech-tag">OpenCV</span>
+          <span class="tech-tag">Edge TPU</span>
+          <span class="tech-tag">DeepStream</span>
+        </div>
+      </div>
+
+      <div class="tech-pillar">
+        <div class="tech-pillar-number">02</div>
+        <div class="tech-pillar-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>
+        </div>
+        <h3>IoT Device Network</h3>
+        <p>A mesh of interconnected sensors, scanners, cameras, and kiosks communicating over secure, low-latency protocols — forming the nervous system of your event.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">MQTT</span>
+          <span class="tech-tag">WebSocket</span>
+          <span class="tech-tag">LoRa</span>
+          <span class="tech-tag">BLE 5.0</span>
+          <span class="tech-tag">NFC ISO 14443</span>
+        </div>
+      </div>
+
+      <div class="tech-pillar">
+        <div class="tech-pillar-number">03</div>
+        <div class="tech-pillar-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <h3>Real-time Data Systems</h3>
+        <p>Stream processing pipelines handle millions of events per second — from gate scans to crowd density updates — ensuring your dashboard reflects ground truth in real time.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">Apache Kafka</span>
+          <span class="tech-tag">Redis</span>
+          <span class="tech-tag">ClickHouse</span>
+          <span class="tech-tag">WebSocket</span>
+          <span class="tech-tag">gRPC</span>
+        </div>
+      </div>
+
+      <div class="tech-pillar">
+        <div class="tech-pillar-number">04</div>
+        <div class="tech-pillar-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h3>Localized Development</h3>
+        <p>Every line of code, every PCB, every firmware update produced by our local team — giving clients full transparency, rapid iteration, and zero dependency on overseas supply chains.</p>
+        <div class="tech-tags">
+          <span class="tech-tag">In-house R&D</span>
+          <span class="tech-tag">Arabic UI/UX</span>
+          <span class="tech-tag">Local Servers</span>
+          <span class="tech-tag">On-site Support</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Architecture -->
+    <div class="architecture-section fade-up">
+      <div style="text-align:center;">
+        <span class="label" style="color:rgba(45,106,159,0.9);">System Architecture</span>
+        <h2 class="display-md" style="color:white; margin-top: 16px;">From sensor to screen<br>in milliseconds</h2>
+        <p style="color:rgba(255,255,255,0.55); font-size:17px; margin-top: 12px;">A layered architecture designed for resilience, scale, and real-time responsiveness.</p>
+      </div>
+      <div class="arch-layers">
+        <div class="arch-layer layer-1">
+          <div class="arch-layer-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h4>Physical Layer — Devices & Sensors</h4>
+            <p>Cameras, scanners, kiosks, wristbands, LoRa sensors collecting raw event data</p>
+          </div>
+        </div>
+        <div style="text-align:center; color:rgba(255,255,255,0.3); font-size:20px; line-height:1; padding: 4px 0;">↓</div>
+        <div class="arch-layer layer-2">
+          <div class="arch-layer-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><circle cx="12" cy="20" r="1"/></svg>
+          </div>
+          <div>
+            <h4>Edge Layer — On-device AI Processing</h4>
+            <p>AI inference, data filtering, and compression happen at the source — reducing bandwidth and latency</p>
+          </div>
+        </div>
+        <div style="text-align:center; color:rgba(255,255,255,0.3); font-size:20px; line-height:1; padding: 4px 0;">↓</div>
+        <div class="arch-layer layer-3">
+          <div class="arch-layer-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+          </div>
+          <div>
+            <h4>Stream Layer — Real-time Processing</h4>
+            <p>Event streams ingested via Kafka, processed in real-time, aggregated into analytics pipelines</p>
+          </div>
+        </div>
+        <div style="text-align:center; color:rgba(255,255,255,0.3); font-size:20px; line-height:1; padding: 4px 0;">↓</div>
+        <div class="arch-layer layer-4">
+          <div class="arch-layer-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <div>
+            <h4>Presentation Layer — Live Dashboard</h4>
+            <p>Web and mobile dashboards serving real-time data to operators, organizers, and stakeholders</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Localization -->
+    <div>
+      <div class="section-header fade-up">
+        <span class="label">Technology Localization</span>
+        <h2 class="display-md">Proudly built here</h2>
+        <p class="body-md text-secondary" style="margin-top:12px;">Technology localization isn't just a feature — it's our core identity.</p>
+      </div>
+
+      <div class="localization-grid fade-up">
+        <div class="localization-points">
+          <div class="localization-point">
+            <div class="localization-point-num">1</div>
+            <div>
+              <h4>Local Hardware Manufacturing</h4>
+              <p>Our kiosks, scanners, and sensor enclosures are designed and assembled locally — enabling faster delivery, local warranty service, and customization.</p>
+            </div>
+          </div>
+          <div class="localization-point">
+            <div class="localization-point-num">2</div>
+            <div>
+              <h4>Arabic-first Software</h4>
+              <p>All interfaces designed RTL-native with full Arabic language support — not an afterthought translation, but built in from day one.</p>
+            </div>
+          </div>
+          <div class="localization-point">
+            <div class="localization-point-num">3</div>
+            <div>
+              <h4>On-premise Deployment Options</h4>
+              <p>For clients with data sovereignty requirements, we offer fully on-premise deployment with all data remaining within your infrastructure.</p>
+            </div>
+          </div>
+          <div class="localization-point">
+            <div class="localization-point-num">4</div>
+            <div>
+              <h4>Local Support & Training</h4>
+              <p>Our engineering team is on-site for deployments and provides dedicated Arabic-language technical support with response times under 4 hours.</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="background: var(--bg-secondary); border-radius: var(--border-radius); padding: 48px; text-align: center;">
+            <div style="font-size: 64px; margin-bottom: 32px;">🇸🇦</div>
+            <h3 style="font-size: 24px; font-weight: 700; margin-bottom: 12px;">Made in the Region</h3>
+            <p style="color: var(--text-secondary); font-size: 15px; line-height: 1.7; margin-bottom: 32px;">From concept to deployment, our entire technology stack is built and maintained by our local engineering team.</p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+              <div style="background: var(--bg-primary); border-radius: 12px; padding: 16px;">
+                <div style="font-size: 24px; font-weight: 700; color: var(--accent);">100%</div>
+                <div style="font-size: 12px; color: var(--text-secondary);">Local Dev Team</div>
+              </div>
+              <div style="background: var(--bg-primary); border-radius: 12px; padding: 16px;">
+                <div style="font-size: 24px; font-weight: 700; color: var(--accent);">24/7</div>
+                <div style="font-size: 12px; color: var(--text-secondary);">Local Support</div>
+              </div>
+              <div style="background: var(--bg-primary); border-radius: 12px; padding: 16px;">
+                <div style="font-size: 24px; font-weight: 700; color: var(--accent);">&lt;4h</div>
+                <div style="font-size: 12px; color: var(--text-secondary);">Response SLA</div>
+              </div>
+              <div style="background: var(--bg-primary); border-radius: 12px; padding: 16px;">
+                <div style="font-size: 24px; font-weight: 700; color: var(--accent);">AR/EN</div>
+                <div style="font-size: 12px; color: var(--text-secondary);">Bilingual Platform</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background: var(--bg-secondary);">
+  <div class="section-inner">
+    <div class="cta-section fade-up">
+      <h2>Want a technical deep-dive?</h2>
+      <p>Our engineering team will walk you through the full architecture and answer any integration questions.</p>
+      <a href="contact.html" class="btn-white">Talk to an Engineer</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="../index.html" class="nav-logo" style="color: white;">
+          <div class="logo-mark">EP</div>
+          <span class="logo-text" style="color: white;">Event<span>Plus</span></span>
+        </a>
+        <p>Smart event technology built locally, trusted globally.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Technology</h5>
+        <ul>
+          <li><a href="technology.html">AI & Vision</a></li>
+          <li><a href="technology.html">IoT Network</a></li>
+          <li><a href="technology.html">Real-time Data</a></li>
+          <li><a href="technology.html">Localization</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="products.html">Smart Kiosks</a></li>
+          <li><a href="products.html">AI Counters</a></li>
+          <li><a href="products.html">Dashboard</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 EventPlus. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

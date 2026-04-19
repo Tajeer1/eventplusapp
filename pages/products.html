@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — EventPlus</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+
+    .product-hero-card {
+      background: #000;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      padding: 72px 48px;
+      text-align: center;
+      position: relative;
+      color: white;
+      margin-bottom: 24px;
+    }
+
+    .product-hero-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(30,70,104,0.3) 0%, transparent 70%);
+    }
+
+    .product-hero-card > * { position: relative; z-index: 1; }
+
+    .product-hero-icon {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, #1a1a2e, #1E4668);
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 32px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 20px 60px rgba(30,70,104,0.3);
+      color: white;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .product-hero-card h2 {
+      font-size: clamp(28px, 4vw, 44px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .product-hero-card p {
+      font-size: 17px;
+      color: rgba(255,255,255,0.65);
+      max-width: 500px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin: 32px 0;
+    }
+
+    .spec-item {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .spec-item .spec-val {
+      font-size: 22px;
+      font-weight: 700;
+      color: white;
+    }
+
+    .spec-item .spec-key {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+
+    .product-detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .product-detail-card {
+      background: var(--bg-secondary);
+      border-radius: var(--border-radius);
+      padding: 40px;
+      transition: var(--transition);
+    }
+
+    .product-detail-card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-4px);
+    }
+
+    .product-detail-card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 12px;
+    }
+
+    .product-detail-card p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .feature-list li::before {
+      content: '→';
+      color: var(--accent);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 768px) {
+      .product-detail-grid { grid-template-columns: 1fr; }
+      .product-hero-card { padding: 48px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<header id="header">
+  <nav class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark">EP</div>
+      <span class="logo-text">Event<span>Plus</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="products.html" class="active">Products</a></li>
+      <li><a href="solutions.html">Solutions</a></li>
+      <li><a href="technology.html">Technology</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="contact.html" class="btn-demo">Book a Demo</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="solutions.html">Solutions</a></li>
+    <li><a href="technology.html">Technology</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / Products</div>
+  <span class="label" style="display:block; margin-bottom: 16px;">Hardware & Software</span>
+  <h1 class="display-lg fade-up">Locally Engineered.<br>Built to Last.</h1>
+  <p class="body-lg text-secondary max-w-2xl fade-up" style="margin-top: 20px; transition-delay: 0.1s;">Every product is designed, developed, and supported by our in-house team — giving you complete control and dedicated local service.</p>
+</div>
+
+<section>
+  <div class="section-inner">
+
+    <!-- Smart Kiosk -->
+    <div class="product-hero-card fade-up">
+      <div class="product-hero-icon">
+        <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h8M8 10h8M8 14h5"/></svg>
+      </div>
+      <h2>EP Kiosk Pro</h2>
+      <p>The all-in-one self-service registration and check-in station — designed for high-traffic events and built for reliability.</p>
+      <div class="spec-grid">
+        <div class="spec-item"><div class="spec-val">21"</div><div class="spec-key">Touchscreen</div></div>
+        <div class="spec-item"><div class="spec-val">NFC</div><div class="spec-key">Card Reader</div></div>
+        <div class="spec-item"><div class="spec-val">QR</div><div class="spec-key">Scanner</div></div>
+        <div class="spec-item"><div class="spec-val">120mm</div><div class="spec-key">Thermal Printer</div></div>
+        <div class="spec-item"><div class="spec-val">IP54</div><div class="spec-key">Protection</div></div>
+        <div class="spec-item"><div class="spec-val">Offline</div><div class="spec-key">Mode</div></div>
+      </div>
+      <a href="contact.html" class="btn-white">Request Pricing</a>
+    </div>
+
+    <!-- AI Counter + RFID Scanner -->
+    <div class="product-detail-grid stagger">
+      <div class="product-detail-card">
+        <div style="width:64px; height:64px; background:rgba(30,70,104,0.1); border-radius:18px; display:flex; align-items:center; justify-content:center; color:var(--accent); margin-bottom:24px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="5"/><path d="M3 21v-1a9 9 0 0 1 18 0v1"/></svg>
+        </div>
+        <h3>EP Vision Counter</h3>
+        <p>Overhead stereo-vision AI camera with on-device processing for accurate bi-directional people counting and demographic estimation.</p>
+        <ul class="feature-list">
+          <li>98.4% counting accuracy in all lighting</li>
+          <li>Age group and gender estimation</li>
+          <li>Heat map generation</li>
+          <li>Privacy-first — no face data stored</li>
+          <li>PoE+ powered, no extra cabling</li>
+          <li>Exports to MQTT / REST / WebSocket</li>
+        </ul>
+        <br>
+        <a href="contact.html" class="btn-secondary" style="margin-top: auto;">Get Quote</a>
+      </div>
+
+      <div class="product-detail-card">
+        <div style="width:64px; height:64px; background:rgba(30,70,104,0.1); border-radius:18px; display:flex; align-items:center; justify-content:center; color:var(--accent); margin-bottom:24px;">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2M3 7h18M3 7v10a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7"/></svg>
+        </div>
+        <h3>EP Gate Scanner</h3>
+        <p>Fixed and handheld RFID/NFC/QR scanners for high-throughput gate management with anti-passback and access level enforcement.</p>
+        <ul class="feature-list">
+          <li>1,200+ scans per hour per lane</li>
+          <li>RFID, NFC, QR, barcode multi-protocol</li>
+          <li>Anti-passback logic built-in</li>
+          <li>Rugged IP65-rated housing</li>
+          <li>Real-time sync to cloud dashboard</li>
+          <li>Works offline with local cache</li>
+        </ul>
+        <br>
+        <a href="contact.html" class="btn-secondary" style="margin-top: auto;">Get Quote</a>
+      </div>
+    </div>
+
+    <!-- Dashboard Platform -->
+    <div class="product-hero-card fade-up" style="background: linear-gradient(135deg, #0a0a1a, #0f3460);">
+      <div style="position:relative; z-index:1;">
+        <span class="label" style="color:rgba(45,106,159,0.9); margin-bottom:16px; display:block;">SaaS Platform</span>
+        <h2>EP Dashboard Platform</h2>
+        <p>The command center for your event — unifying all device data into one powerful real-time analytics platform.</p>
+        <div class="spec-grid">
+          <div class="spec-item"><div class="spec-val">Live</div><div class="spec-key">Data Streaming</div></div>
+          <div class="spec-item"><div class="spec-val">Multi</div><div class="spec-key">Event Support</div></div>
+          <div class="spec-item"><div class="spec-val">API</div><div class="spec-key">Ready</div></div>
+          <div class="spec-item"><div class="spec-val">PWA</div><div class="spec-key">Mobile App</div></div>
+          <div class="spec-item"><div class="spec-val">SSO</div><div class="spec-key">Auth</div></div>
+          <div class="spec-item"><div class="spec-val">SLA</div><div class="spec-key">99.9% Uptime</div></div>
+        </div>
+        <a href="contact.html" class="btn-white">Request Platform Demo</a>
+      </div>
+    </div>
+
+    <!-- Accessories Row -->
+    <div class="section-header fade-up" style="margin-bottom: 32px; margin-top: 64px;">
+      <span class="label">Accessories & Add-ons</span>
+      <h2 class="display-sm">Complete your setup</h2>
+    </div>
+
+    <div class="services-grid stagger">
+      <div class="service-card">
+        <div class="service-icon">🪪</div>
+        <h3>Smart Wristbands</h3>
+        <p>RFID/NFC silicone wristbands with full event branding, cashless payment support, and access zone control.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📟</div>
+        <h3>Handheld Scanners</h3>
+        <p>Lightweight, battery-powered scanners for staff — 12-hour battery life with real-time cloud sync.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🖨️</div>
+        <h3>Badge Printers</h3>
+        <p>On-demand badge printing stations for name badges, visitor passes, and access credentials.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>Command Displays</h3>
+        <p>Large-format dashboard screens for operations centers showing live occupancy and alerts at a glance.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background: var(--bg-secondary);">
+  <div class="section-inner">
+    <div class="cta-section fade-up">
+      <h2>See the hardware in action</h2>
+      <p>Request a live product demonstration at your location or our showroom.</p>
+      <a href="contact.html" class="btn-white">Book a Live Demo</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="../index.html" class="nav-logo" style="color: white;">
+          <div class="logo-mark">EP</div>
+          <span class="logo-text" style="color: white;">Event<span>Plus</span></span>
+        </a>
+        <p>Smart event technology built locally, trusted globally.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="products.html">EP Kiosk Pro</a></li>
+          <li><a href="products.html">Vision Counter</a></li>
+          <li><a href="products.html">Gate Scanner</a></li>
+          <li><a href="products.html">Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <ul>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">API Reference</a></li>
+          <li><a href="contact.html">Support Desk</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 EventPlus. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>

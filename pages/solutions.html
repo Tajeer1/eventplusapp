@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solutions — EventPlus</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+
+    .solution-detail {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      margin-bottom: 120px;
+    }
+
+    .solution-detail:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .solution-detail.reverse {
+      direction: rtl;
+    }
+
+    .solution-detail.reverse > * {
+      direction: ltr;
+    }
+
+    .solution-visual {
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .solution-visual-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      padding: 48px;
+    }
+
+    .solution-emoji {
+      font-size: 80px;
+      line-height: 1;
+    }
+
+    .solution-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .solution-tag {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: rgba(255,255,255,0.85);
+      padding: 6px 14px;
+      border-radius: 980px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .solution-content h2 {
+      margin-bottom: 16px;
+    }
+
+    .solution-content p {
+      color: var(--text-secondary);
+      font-size: 17px;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .solution-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .solution-features li {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .solution-features li .check {
+      width: 22px;
+      height: 22px;
+      background: rgba(30,70,104,0.12);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    @media (max-width: 768px) {
+      .solution-detail { grid-template-columns: 1fr; gap: 32px; margin-bottom: 72px; }
+      .solution-detail.reverse { direction: ltr; }
+    }
+  </style>
+</head>
+<body>
+
+<header id="header">
+  <nav class="nav-inner">
+    <a href="../index.html" class="nav-logo">
+      <div class="logo-mark">EP</div>
+      <span class="logo-text">Event<span>Plus</span></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="../index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="solutions.html" class="active">Solutions</a></li>
+      <li><a href="technology.html">Technology</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <a href="contact.html" class="btn-demo">Book a Demo</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="solutions.html">Solutions</a></li>
+    <li><a href="technology.html">Technology</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</div>
+
+<div class="page-hero">
+  <div class="breadcrumb"><a href="../index.html">Home</a> / Solutions</div>
+  <span class="label" style="display:block; margin-bottom: 16px;">Use Cases</span>
+  <h1 class="display-lg fade-up">Solutions for every<br>event type</h1>
+  <p class="body-lg text-secondary max-w-2xl fade-up" style="margin-top: 20px; transition-delay: 0.1s;">From intimate conferences to massive government gatherings — our platform scales to match your exact needs.</p>
+</div>
+
+<section>
+  <div class="section-inner">
+
+    <!-- Exhibitions -->
+    <div class="solution-detail fade-up">
+      <div class="solution-visual">
+        <div class="solution-visual-inner" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);">
+          <div class="solution-emoji">🏛️</div>
+          <div class="solution-tags">
+            <span class="solution-tag">Smart Kiosks</span>
+            <span class="solution-tag">AI Counting</span>
+            <span class="solution-tag">Zone Analytics</span>
+            <span class="solution-tag">RFID Badges</span>
+          </div>
+        </div>
+      </div>
+      <div class="solution-content">
+        <span class="label">Exhibitions</span>
+        <h2 class="display-md" style="margin-top: 12px;">World-class exhibition experiences</h2>
+        <p>Transform trade shows and exhibitions with seamless visitor journeys — from digital pre-registration to intelligent floor traffic analysis that helps exhibitors understand visitor engagement.</p>
+        <ul class="solution-features">
+          <li><span class="check">✓</span><span><strong>Pre-registration portal</strong> — QR-code badges issued before arrival for instant check-in</span></li>
+          <li><span class="check">✓</span><span><strong>Smart kiosk check-in</strong> — multiple self-service stations eliminate queues</span></li>
+          <li><span class="check">✓</span><span><strong>Exhibitor analytics</strong> — know exactly how many visitors viewed each booth and for how long</span></li>
+          <li><span class="check">✓</span><span><strong>Multilingual support</strong> — Arabic, English, French and more on all touchpoints</span></li>
+          <li><span class="check">✓</span><span><strong>Lead capture</strong> — exhibitors can scan badges to capture visitor contact details</span></li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Discuss Your Exhibition</a>
+      </div>
+    </div>
+
+    <!-- Government Events -->
+    <div class="solution-detail reverse fade-up">
+      <div class="solution-visual">
+        <div class="solution-visual-inner" style="background: linear-gradient(135deg, #0f3460 0%, #533483 50%, #16213e 100%);">
+          <div class="solution-emoji">🏛️</div>
+          <div class="solution-tags">
+            <span class="solution-tag">High Security</span>
+            <span class="solution-tag">Biometric</span>
+            <span class="solution-tag">VIP Protocols</span>
+            <span class="solution-tag">Command Center</span>
+          </div>
+        </div>
+      </div>
+      <div class="solution-content">
+        <span class="label">Government Events</span>
+        <h2 class="display-md" style="margin-top: 12px;">Secure, high-stakes event management</h2>
+        <p>Purpose-built protocols for government summits, national days, and official ceremonies — with the security, reliability, and scalability that critical events demand.</p>
+        <ul class="solution-features">
+          <li><span class="check">✓</span><span><strong>Multi-tier access control</strong> — VIP, delegate, press, and public zones with strict enforcement</span></li>
+          <li><span class="check">✓</span><span><strong>Biometric integration</strong> — fingerprint and facial recognition as optional add-ons</span></li>
+          <li><span class="check">✓</span><span><strong>Operations command center</strong> — unified view of all zones, alerts, and staff positions</span></li>
+          <li><span class="check">✓</span><span><strong>Emergency protocols</strong> — one-click evacuation procedures and mass notification</span></li>
+          <li><span class="check">✓</span><span><strong>Compliance reporting</strong> — audit-ready logs of all access events and crowd metrics</span></li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Discuss Your Event</a>
+      </div>
+    </div>
+
+    <!-- Conferences -->
+    <div class="solution-detail fade-up">
+      <div class="solution-visual">
+        <div class="solution-visual-inner" style="background: linear-gradient(135deg, #141414 0%, #1a1a2e 50%, #1E4668 100%);">
+          <div class="solution-emoji">🎤</div>
+          <div class="solution-tags">
+            <span class="solution-tag">Smart Badges</span>
+            <span class="solution-tag">Session Tracking</span>
+            <span class="solution-tag">Networking App</span>
+            <span class="solution-tag">Live Surveys</span>
+          </div>
+        </div>
+      </div>
+      <div class="solution-content">
+        <span class="label">Conferences</span>
+        <h2 class="display-md" style="margin-top: 12px;">Intelligent conference management</h2>
+        <p>End-to-end conference technology from abstract submission to post-event analytics — helping organizers deliver exceptional delegate experiences and measurable outcomes.</p>
+        <ul class="solution-features">
+          <li><span class="check">✓</span><span><strong>Smart badge system</strong> — NFC badges enable session check-in, networking, and lead retrieval</span></li>
+          <li><span class="check">✓</span><span><strong>Session capacity management</strong> — live room occupancy and overflow alerts for parallel tracks</span></li>
+          <li><span class="check">✓</span><span><strong>Delegate app</strong> — personalized agenda, networking, and Q&A in one place</span></li>
+          <li><span class="check">✓</span><span><strong>CPD tracking</strong> — automatic credit logging for professional development events</span></li>
+          <li><span class="check">✓</span><span><strong>Sponsor analytics</strong> — prove ROI for sponsors with verified attendance data</span></li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Discuss Your Conference</a>
+      </div>
+    </div>
+
+    <!-- Mass Gatherings -->
+    <div class="solution-detail reverse fade-up">
+      <div class="solution-visual">
+        <div class="solution-visual-inner" style="background: linear-gradient(135deg, #0d0d0d 0%, #1a0a0a 50%, #533483 100%);">
+          <div class="solution-emoji">🎪</div>
+          <div class="solution-tags">
+            <span class="solution-tag">100K+ capacity</span>
+            <span class="solution-tag">Safety Alerts</span>
+            <span class="solution-tag">Crowd Density</span>
+            <span class="solution-tag">Emergency</span>
+          </div>
+        </div>
+      </div>
+      <div class="solution-content">
+        <span class="label">Mass Gatherings</span>
+        <h2 class="display-md" style="margin-top: 12px;">Safety at unprecedented scale</h2>
+        <p>From national celebrations to mega concerts — our platform handles hundreds of thousands of simultaneous visitors with real-time crowd density monitoring and predictive safety alerts.</p>
+        <ul class="solution-features">
+          <li><span class="check">✓</span><span><strong>Density alerts</strong> — automated warnings when zones approach dangerous crowd density</span></li>
+          <li><span class="check">✓</span><span><strong>Predictive modeling</strong> — AI forecasts crowd surges 15-30 minutes before they happen</span></li>
+          <li><span class="check">✓</span><span><strong>Perimeter control</strong> — distributed scanner networks at hundreds of entry points</span></li>
+          <li><span class="check">✓</span><span><strong>Integration with authorities</strong> — direct feeds to police, civil defense, and medical teams</span></li>
+          <li><span class="check">✓</span><span><strong>Post-event safety report</strong> — full crowd behavior analysis for future planning</span></li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Discuss Your Event</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background: var(--bg-secondary);">
+  <div class="section-inner">
+    <div class="cta-section fade-up">
+      <h2>Every event is unique</h2>
+      <p>Tell us about your event and we'll design a solution around your exact requirements.</p>
+      <a href="contact.html" class="btn-white">Start the Conversation</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="../index.html" class="nav-logo" style="color: white;">
+          <div class="logo-mark">EP</div>
+          <span class="logo-text" style="color: white;">Event<span>Plus</span></span>
+        </a>
+        <p>Smart event technology built locally, trusted globally.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Solutions</h5>
+        <ul>
+          <li><a href="solutions.html">Exhibitions</a></li>
+          <li><a href="solutions.html">Government</a></li>
+          <li><a href="solutions.html">Conferences</a></li>
+          <li><a href="solutions.html">Mass Events</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="about.html">About</a></li>
+          <li><a href="technology.html">Technology</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Products</h5>
+        <ul>
+          <li><a href="products.html">Smart Kiosks</a></li>
+          <li><a href="products.html">AI Counters</a></li>
+          <li><a href="products.html">Dashboard</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2025 EventPlus. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
